@@ -114,6 +114,51 @@ Proposed practical pilot adoption gate, to freeze before held-out evaluation: ze
 - M4 remains the next stateful/security challenge after F1/F2. M5 tests library-only flexibility. M6 #26 and F4 #6 require concrete measured need. A bounded translation-validation pilot for a critical lowering is conditional, not a claimed proof of the backend.
 - Preserve other research issues (#49/#50/#59/#60/#61) as conditional, not automatic milestones. For any adopted change allocate a reviewed release scope before coding; no parallel active release.
 
+### 7.1 Local GGUF repair pilot with Unsloth
+
+**H5.** Does a repair LoRA improve verified, intent-correct P0 repairs per hour
+over the same frozen GGUF without the adapter? This is a conditional follow-up
+to #8, #48 and #55, outside F1 and the 240 baseline sessions. Start only after
+the paired baseline and quantization study identify a recurring repair problem,
+the data checks below pass and a bounded local run has been approved.
+
+1. **Prepare the data.** Target 1,000 distinct, permitted training examples
+   from #8, each with a frozen task and contract, faulty body, diagnostic or
+   independently replayed counterexample, corrected body and revision-bound
+   acceptance evidence. Redact secrets before persistence. Only the rechecked,
+   intent-confirmed correction is a training target. Reject contract drift,
+   stale evidence and unverified labels. Deduplicate and split by task family
+   before generating variants. Keep all related attempts together. Exclude
+   benchmark families from training, retrieval and tuning. Hash the training,
+   calibration and fresh held-out manifests. Abort on overlap.
+2. **Check feasibility on calibration data.** Start with one 16 GB GPU and
+   32 GB host RAM. Pin Qwen3.8-27B `UD-Q4_K_XL` by revision and file hash.
+   Use Unsloth with `gguf_packed=True`, `offload_layers="auto"`, attention
+   LoRA rank 16, 1,024 tokens and microbatch 1. Keep the base frozen. Reject
+   truncated contracts or targets. Pin modules, optimizer, learning rate,
+   accumulation, steps, seeds and software versions before training. Check a
+   short train/export/reload cycle within approved memory, disk and time caps.
+   Record peak VRAM per GPU, host RAM, offload I/O and step time. Treat a
+   two-GPU run as a separate configuration. Stop on incompatibility or overrun.
+3. **Isolate the change.** Export a separate `Q8_0` GGUF adapter bound to the
+   base hash. Reuse #48 with llama.cpp, first checking that unloading the
+   adapter restores the control configuration. Pair control and `--lora`
+   runs on the same unseen faulty bodies, diagnostics, prompts, seeds, tool
+   rights and budgets. Keep #63 and #64 interventions off in both arms. Freeze
+   repetitions and thresholds before scoring. Apply sections 2 and 6 unchanged.
+4. **Decide.** Report paired compile, independent certificate and intent
+   outcomes separately, plus attempts, tokens, failures and useful throughput.
+   Include failed sessions. Report training cost separately and amortized over
+   a declared workload. Apply the section 6 pilot gate before considering a
+   rollout. Loss alone cannot qualify an adapter. Keep the base as default
+   on failure or inconclusive evidence. Require separate review for routing,
+   retraining or later syntax, synthesis and specification adapters.
+
+[Unsloth's GGUF training guide](https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training)
+(accessed 2026-12-12, Quickstart, Saving and exporting, Qwen3.8-27B benchmarks)
+describes the mechanism. Its 40-step loss comparison uses a different training
+profile and does not establish local memory fit or repair quality.
+
 ## 8. Research-source gate
 
 Research radar -> verify primary source -> challenge assumptions -> reproduce bounded experiment -> go/no-go -> record in Log.md. Check identifier/title/authors/date/version against original publisher or repository; peer-review status and claims separately. Record precise table/section, benchmark population, baseline, model and limits; link available code/data. Do not present plausible generated citations or unverified future publications as fact; if a source cannot be opened, mark unverified and do not base an engineering decision on it. Prior AI expert discussion was simulated; scientific findings must be source-backed and local results reproduced.

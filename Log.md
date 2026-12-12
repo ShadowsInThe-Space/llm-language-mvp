@@ -891,3 +891,17 @@ the bounded harness. See #36/#46 for the offline then real authorized run.
 Do not start a parallel release branch, change frozen fixtures or publish.
 Token usage/throughput and elapsed-time metrics for this planning interaction
 are unavailable; do not infer them.
+
+## 2026-12-12 — Conditional GGUF repair experiment (#8, #48, #55)
+
+[H5 in LNV-Bench](docs/research/LNV-BENCH-v1.md#71-local-gguf-repair-pilot-with-unsloth)
+isolates a single repair adapter on a frozen quantized model. Pairing identical
+failures removes changes in the starting candidate and precision as explanations
+for a difference in repair success. Family-level separation limits leakage from
+related repairs. Independent acceptance remains mandatory for each candidate.
+The adapter can be removed without rewriting the base. F1 scope and the original
+benchmark count remain unchanged.
+
+Documentation checks covered the two-file diff, internal section reference,
+unchanged baseline and pilot criteria. No training, hardware benchmark, compiler
+test or routing change. Session token counts, throughput and duration unavailable.
