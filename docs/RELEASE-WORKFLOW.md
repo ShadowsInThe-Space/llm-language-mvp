@@ -31,8 +31,8 @@ The authoritative publication status is [GitHub Releases](https://github.com/Sha
 | M4 | #23 #24 #33 #34 | v0.8.0 Beta |
 | M5 | #25 #35 | 1.0 candidate only after demonstrated readiness |
 | M6 | #26 | Conditional; first freeze a concrete measured extension scope |
-| F1 | #1 #2 #7 #36 | Bounded live agent orchestration |
-| F2 | #4 #8 #9 #37 | Evidence, memory and measured resource reporting |
+| F1 | #1 #2 #7 #36 #44 #45 #46 | v0.7.1 research prerelease: bounded live orchestration and trustworthy repair |
+| F2 | #4 #8 #9 #37 #48 | Evidence, memory, measured resource reporting and paired LNV-Bench baseline |
 | F3 | #3 #5 | Candidate knowledge consolidation and retrieval |
 | F4 | #6 | Conditional measured routing optimization |
 
@@ -41,6 +41,16 @@ Epics #10/#11 span releases and intentionally have no milestone. They must not
 create circular completion gates. F1–F4 are a coordinated Factory track, not
 permission to implement everything at once. Fix their version and exact scope
 before starting. There are no fabricated release dates.
+
+**Delivery priority (2026-12-12):** M0–M3 are published. F1, then F2, then M4,
+M5 and F3; M6/F4 remain conditional. See the authoritative shared roadmap #51.
+The previously unassigned trust prerequisites #44–#46 are now assigned to F1;
+#48 is assigned to F2. These scopes were updated before activation, not by
+removing unfinished work from a ready release. F1 reserves the numeric interim
+prerelease v0.7.1, preserving M4's v0.8.0. F2's proposed v0.7.2 is not frozen
+until it starts. These are experimental 0.x releases, not compatibility claims.
+Research spikes #63/#64/#55 stay outside release scope unless separately adopted.
+See `docs/research/LNV-BENCH-v1.md` for the research protocol and F1 kickoff.
 
 ## Starting a package
 
