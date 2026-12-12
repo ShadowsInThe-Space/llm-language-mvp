@@ -834,3 +834,60 @@ KI-Fachreview.
   and final documentation changes. Readiness is now enabled for the complete
   unchanged issue set #21/#22/#32. It authorizes the candidate delivery gates,
   not an unvalidated main merge or publication.
+
+## 2026-12-12 — Research-driven Factory priority and pre-implementation decisions (#51)
+
+**Status:** roadmap and F1 work-branch preparation only. Owner authorized the
+research-driven re-prioritization after a simulated three-perspective AI review.
+That discussion was not independent academic review. The previous released
+main is `66cdb5182eb15bf51f8deda3805cb1769e766078` (v0.7.0, M3).
+Release and successful historical CI were inspected; no new tests, live
+provider run, benchmark, implementation or release acceptance occurred.
+
+**Decision:** treat the LLM-native efficiency claim as a falsifiable hypothesis,
+not an established property. Preserve P0/A1/web normative semantics and the
+existing independent certificate checker. Z3 provides search candidates;
+a solver verdict alone does not authorize P0 release. Explicitly separate
+source/IR assurance, translation, target execution, and intent validation.
+
+**Delivery and scope:** F1 then F2 before M4, with one active release scope.
+Add existing unassigned #44/#45/#46 to F1 (contract inventory, revision evidence,
+replayed counterexamples/multi-module drift); add #48 to F2 (paired benchmark).
+Actual F1 issue set is [1,2,7,36,44,45,46]; actual F2 is [4,8,9,37,48].
+No previous completed or frozen scope is reduced. Prepare milestone/f1
+with `ready: false`, target v0.7.1 prerelease, retaining reserved M4 v0.8.0.
+Version choice is an interim 0.x research preview, not a patch compatibility
+promise; proposed F2 v0.7.2 is not yet frozen. All issues remain open until
+acceptance, and independent scope/release review remains required.
+
+**Runtime architecture:** reuse run_factory and CandidateProvider. Start with
+two proposal responsibilities (specification/challenge and implementation/repair)
+and a deterministic independent acceptance responsibility; other agent roles
+are on-demand invocations, not permanently running processes. Authorization,
+capability and budget enforcement live outside model control. Validate
+specification consistency and examples before freezing, but do not claim to
+prove human intent. Keep #52 DO NOT DO YET for general reasoning plug-ins.
+No proof cache or new persistent store for the first repair loop. Counterexamples
+must satisfy the actual obligation assumptions and be independently replayed.
+Full final project verification remains required; no acceptance on unknown,
+timeout, unsupported theory or missing evidence.
+
+**Research:** #48 defines a matched P0/Dafny synthesis baseline; #63 grammar
+masking, #64 bounded deterministic repair and #55 quantized workers are
+conditional isolated follow-ups. See docs/research/LNV-BENCH-v1.md.
+Measure all sessions, including failures; pin model/tokenizer/backend/tasks/
+specs/limits and publish negative results. No fine-tuning, routing switch,
+probabilistic truth gate or new syntax to manufacture a benchmark win.
+Primary-source anchors checked: arXiv:2509.22908; arXiv:2504.09246 and
+DOI:10.1145/3729274; Alive2 DOI:10.1145/3453483.3454030. These are motivations,
+not evidence for our own system. For new sources verify identity/version/date,
+methods/assumptions, baseline and artifacts; reproduce before adoption.
+Target translation validation via #26 only when justified; runtime checks
+remain unless the applicable guarantee is actually established.
+
+**Next execution:** independently review this scope, confirm local worktrees and
+release base, run the exact baseline, then RED/GREEN/REFACTOR for #44/#45 and
+the bounded harness. See #36/#46 for the offline then real authorized run.
+Do not start a parallel release branch, change frozen fixtures or publish.
+Token usage/throughput and elapsed-time metrics for this planning interaction
+are unavailable; do not infer them.
