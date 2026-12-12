@@ -1,12 +1,20 @@
 {
   "format": 1,
-  "milestone_number": 4,
-  "title": "M3 — General web · v0.7.0",
-  "branch": "milestone/m3",
-  "version": "0.7.0",
+  "milestone_number": 8,
+  "title": "F1 — Bounded agent orchestration",
+  "branch": "milestone/f1",
+  "version": "0.7.1",
   "prerelease": true,
-  "ready": true,
-  "required_issues": [21, 22, 32],
-  "review_file": "docs/reviews/M3-REVIEW.md",
-  "notes_file": "docs/releases/v0.7.0.md"
+  "ready": false,
+  "required_issues": [
+    1,
+    2,
+    7,
+    36,
+    44,
+    45,
+    46
+  ],
+  "review_file": "docs/reviews/F1-REVIEW.md",
+  "notes_file": "docs/releases/v0.7.1.md"
 }
